@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MessageSquare, MessageSquarePlus, Paintbrush, X } from "lucide-react";
+import { MessageSquarePlus, X } from "lucide-react";
 
 const DISMISS_KEY = "tweak-demo-guide-dismissed";
 
@@ -48,20 +48,18 @@ export const DemoGuide: React.FC = () => {
       </p>
       <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-gray-700">
         <li>
-          Click the blue icon in the bottom toolbar, then pick{" "}
-          <MessageSquarePlus className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" /> comment.
+          Press{" "}
+          <span className="font-semibold text-neutral-900">
+            <MessageSquarePlus className="inline h-4 w-4 align-text-bottom" aria-hidden="true" /> Comment
+          </span>{" "}
+          in the bar at the bottom.
         </li>
         <li>Click any heading, button or image.</li>
         <li>
-          Change the background, text colour or size with{" "}
-          <Paintbrush className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" /> and the tools
-          beside it. You see it on the page straight away.
+          Say what should change. Or change it yourself: background, text colour, size. You see it on the page straight
+          away.
         </li>
-        <li>
-          Add a note with{" "}
-          <MessageSquare className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" />,
-          then press Save. The developer gets the exact change.
-        </li>
+        <li>Press Save. The developer gets the exact change.</li>
       </ol>
       <p className="mt-3 text-xs leading-relaxed text-gray-500">
         Everyone trying the demo sees the same comments, so keep private details out.
