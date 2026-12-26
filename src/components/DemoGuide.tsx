@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MessageSquare, MessageSquarePlus, X } from "lucide-react";
+import { MessageSquare, MessageSquarePlus, Paintbrush, X } from "lucide-react";
 
 const DISMISS_KEY = "tweak-demo-guide-dismissed";
 
@@ -41,7 +41,7 @@ export const DemoGuide: React.FC = () => {
       </button>
       <p className="flex items-center gap-2 pr-8 text-base font-semibold text-neutral-950">
         <MessageSquarePlus className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
-        Try leaving a comment
+        Comment, or change it yourself
       </p>
       <p className="mt-2 text-sm leading-relaxed text-gray-600">
         This is a sample site running Tweak, and you are the client. No account needed.
@@ -53,9 +53,14 @@ export const DemoGuide: React.FC = () => {
         </li>
         <li>Click any heading, button or image.</li>
         <li>
-          Use the speech bubble{" "}
-          <MessageSquare className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" /> to write a
-          note, then press Save.
+          Change the background, text colour or size with{" "}
+          <Paintbrush className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" /> and the tools
+          beside it. You see it on the page straight away.
+        </li>
+        <li>
+          Add a note with{" "}
+          <MessageSquare className="inline h-4 w-4 align-text-bottom text-neutral-900" aria-hidden="true" />,
+          then press Save. The developer gets the exact change.
         </li>
       </ol>
       <p className="mt-3 text-xs leading-relaxed text-gray-500">
