@@ -6,6 +6,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 import { Menu, X, ChevronDown, Bell, CheckSquare, Layers, Award, Terminal, Shield, Sparkles, MessageSquare, ExternalLink, Check } from "lucide-react";
+import { DemoGuide } from "../components/DemoGuide";
 import { Button, Dialog, Input, Textarea, Select, Avatar } from "../components/ui";
 
 // Toast Context Types
@@ -39,7 +40,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
-  const [showCookieBanner, setShowCookieBanner] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   // Demo Form State
@@ -105,6 +105,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
 
   return (
     <ToastContext.Provider value={{ showToast, openDemoModal: () => setIsDemoOpen(true) }}>
+      <DemoGuide />
       {/* Skip to Content */}
       <a href="#main-content" className="skip-to-content">
         Skip to main content
@@ -437,34 +438,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
               </div>
             </div>
           </footer>
-
-          {/* COOKIE CONSENT BANNER */}
-          {showCookieBanner && (
-            <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 z-40 max-w-sm bg-neutral-900 border border-neutral-800 text-white rounded-2xl shadow-2xl p-5 md:p-6 animate-in slide-in-from-bottom duration-300">
-              <h4 className="text-sm font-semibold tracking-tight">Cookie Preferences</h4>
-              <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-                We use cookies to analyze site traffic, optimize pricing calculation animations, and record interactive dashboard clicks.
-              </p>
-              <div className="mt-4 flex items-center space-x-3 justify-end shrink-0">
-                <button
-                  onClick={() => setShowCookieBanner(false)}
-                  className="text-xs text-gray-300 hover:text-white font-semibold cursor-pointer"
-                >
-                  Decline
-                </button>
-                <Button
-                  size="sm"
-                  className="bg-white hover:bg-gray-100 text-neutral-950 text-xs py-1"
-                  onClick={() => {
-                    setShowCookieBanner(false);
-                    showToast("Cookie preferences accepted.", "info");
-                  }}
-                >
-                  Accept All
-                </Button>
-              </div>
-            </div>
-          )}
 
           {/* DYNAMIC GLOBAL MOBILE CTA CONDITIONAL ACCENT */}
           <div className="md:hidden fixed bottom-18 right-4 z-35 bg-neutral-900 text-white rounded-full p-3.5 shadow-xl border border-neutral-800 flex items-center justify-center cursor-pointer" onClick={() => setIsDemoOpen(true)}>
